@@ -4,12 +4,14 @@ import time
 import random
 n = int(input("please enter how many websites you wanna download\n"))
 for i in range(n):
-    p = str(input("please enter filename\n"))
-    g = open(p,"w",encoding="utf-8")
+    p = str(input("please enter filename (if no extension is given .html will be used as default)\n"))
+    if "." not in p:
+        p = p+".html"
     time.sleep(0.25)
     c = str(input("please enter the url:\n"))
     if trafilatura.fetch_response(c):
         m = trafilatura.fetch_url(c)
+        g = open(p,"w",encoding="utf-8")
         g.write(m)
         g.close()
     else:
