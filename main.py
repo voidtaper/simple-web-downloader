@@ -11,8 +11,8 @@ def downloader():
             p = p+".html"
         time.sleep(0.25)
         c = str(input("please enter the url:\n"))
-        if trafilatura.fetch_response(c):
-            m = trafilatura.fetch_url(c)
+        m = trafilatura.fetch_url(c)
+        if m:
             g = open(p,"w",encoding="utf-8")
             g.write(m)
             his.write(f"successful write of {c} \n")
@@ -25,10 +25,9 @@ def downloader():
 def history():
     try:
         n = open("history.txt","r")
-        if n:
-            for i in n:
-                print(i)
-            n.close()
+        for i in n:
+            print(i)
+        n.close()
     except Exception as e:
         print(e)
 
