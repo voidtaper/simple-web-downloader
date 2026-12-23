@@ -9,7 +9,6 @@ for i in range(n):
     time.sleep(0.25)
     c = str(input("please enter the url:\n"))
     m = trafilatura.fetch_url(c)
-    for j in m:
-        g.write(j)
+    g.write(m)
     g.close()
     time.sleep(0.25)
