@@ -8,7 +8,10 @@ for i in range(n):
     g = open(p,"w",encoding="utf-8")
     time.sleep(0.25)
     c = str(input("please enter the url:\n"))
-    m = trafilatura.fetch_url(c)
-    g.write(m)
-    g.close()
+    if trafilatura.fetch_response(c):
+        m = trafilatura.fetch_url(c)
+        g.write(m)
+        g.close()
+    else:
+        print("there is nothing inside the given url ;-;")
     time.sleep(0.25)
