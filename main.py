@@ -33,10 +33,10 @@ def history():
         print(e)
 
 while True:
-    n = str(input("Do you wanna check status of the downloaded files or Do you wanna download more files (Y to view history/ N to download more pages) or any other key to exit"))
-    if n=="Y" or n=="y":
+    n = str(input("Press D to download , H to view history , Q or any other key to quit"))
+    if n=="H" or n=="H":
         history()
-    elif n=="N" or n=="n":
+    elif n=="D" or n=="d":
         downloader()
     else:
         break
