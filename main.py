@@ -1,6 +1,7 @@
 import requests
 import trafilatura
 import random
+import time
 def downloader():
     n = int(input("please enter how many websites you wanna download\n"))
     his = open("history.txt","a",encoding="utf-8")
@@ -9,6 +10,7 @@ def downloader():
         if "." not in p:
             p = p+".html"
         c = str(input("please enter the url:\n"))
+        l = time.time()
         m = trafilatura.fetch_url(c)
         if m:
             g = open(p,"w",encoding="utf-8")
@@ -18,6 +20,8 @@ def downloader():
         else:
             print("there is nothing inside the given url ;-;")
             his.write(f"unsuccessful write of {c} \n")
+        b = time.time()
+        print("time composed",b-l ,"s")
     his.close()
 def history():
     try:
