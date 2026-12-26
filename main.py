@@ -2,6 +2,7 @@ import requests
 import trafilatura
 import random
 import time
+import os
 def downloader():
     n = int(input("please enter how many websites you wanna download\n"))
     his = open("history.txt","a",encoding="utf-8")
@@ -31,12 +32,37 @@ def history():
         n.close()
     except Exception as e:
         print(e)
-
+def simplified():
+    n = int(input("please enter how many websites you wanna download\n"))
+    his = open("history.txt","a",encoding="utf-8")
+    for i in range(n):
+        p = str(input("please enter filename (if no extension is given .txt will be used as default)\n"))
+        if "." not in p:
+            p = p+".txt"
+        c = str(input("please enter the url:\n"))
+        l = time.time()
+        m = trafilatura.fetch_url(c)
+        m = trafilatura.html2txt(m)
+        if m:
+            g = open(p,"w",encoding="utf-8")
+            g.write(m)
+            his.write(f"successful write of {c} \n")
+            g.close()
+        else:
+            print("there is nothing inside the given url ;-;")
+            his.write(f"unsuccessful write of {c} \n")
+        b = time.time()
+        print("time composed",b-l ,"s")
+    his.close()
 while True:
     n = str(input("Press D to download , H to view history , Q or any other key to quit"))
     if n=="H" or n=="H":
         history()
     elif n=="D" or n=="d":
-        downloader()
+        n=str(input("only simplified text or entire website (Y for only text/N for entire website)"))
+        if n=="Y":
+            simplified()
+        else:
+            downloader()
     else:
         break
