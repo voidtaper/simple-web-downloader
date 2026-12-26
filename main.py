@@ -6,8 +6,11 @@ import os
 def downloader():
     n = int(input("please enter how many websites you wanna download\n"))
     his = open("history.txt","a",encoding="utf-8")
+    if not os.path.exists("File_Downloads"):
+        os.mkdir("File_Downloads")
     for i in range(abs(n)):
         p = str(input("please enter filename (if no extension is given .html will be used as default)\n"))
+        p = "File_Downloads/"+p
         if "." not in p:
             p = p+".html"
         c = str(input("please enter the url:\n"))
@@ -16,7 +19,7 @@ def downloader():
         if m:
             g = open(p,"w",encoding="utf-8")
             g.write(m)
-            his.write(f"successful write of {c} \n")
+            his.write(f"successful write of entire website {c} \n")
             g.close()
         else:
             print("there is nothing inside the given url ;-;")
@@ -37,9 +40,12 @@ def history():
     print("time elapsed",b-l) 
 def simplified():
     n = int(input("please enter how many websites you wanna download\n"))
+    if not os.path.exists("File_Downloads"):
+        os.mkdir("File_Downloads")
     his = open("history.txt","a",encoding="utf-8")
     for i in range(abs(n)):
         p = str(input("please enter filename (if no extension is given .txt will be used as default)\n"))
+        p = "File_Downloads/"+p
         if "." not in p:
             p = p+".txt"
         c = str(input("please enter the url:\n"))
@@ -50,7 +56,7 @@ def simplified():
             if m:
                 g = open(p,"w",encoding="utf-8")
                 g.write(m)
-                his.write(f"successful write of {c} \n")
+                his.write(f"successful write of simplified website {c} \n")
                 g.close()
             else:
                 print("there is nothing inside the given url ;-;")
