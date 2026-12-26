@@ -42,12 +42,16 @@ def simplified():
         c = str(input("please enter the url:\n"))
         l = time.time()
         m = trafilatura.fetch_url(c)
-        m = trafilatura.html2txt(m)
         if m:
-            g = open(p,"w",encoding="utf-8")
-            g.write(m)
-            his.write(f"successful write of {c} \n")
-            g.close()
+            m = trafilatura.html2txt(m)
+            if m:
+                g = open(p,"w",encoding="utf-8")
+                g.write(m)
+                his.write(f"successful write of {c} \n")
+                g.close()
+            else:
+                print("there is nothing inside the given url ;-;")
+                his.write(f"unsuccessful write of {c} \n")
         else:
             print("there is nothing inside the given url ;-;")
             his.write(f"unsuccessful write of {c} \n")
@@ -56,11 +60,11 @@ def simplified():
     his.close()
 while True:
     n = str(input("Press D to download , H to view history , Q or any other key to quit"))
-    if n=="H" or n=="H":
+    if n.lower()=="h":
         history()
-    elif n=="D" or n=="d":
+    elif n.lower()=="d":
         n=str(input("only simplified text or entire website (Y for only text/N for entire website)"))
-        if n=="Y":
+        if n.lower()=="y":
             simplified()
         else:
             downloader()
