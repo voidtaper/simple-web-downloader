@@ -14,6 +14,15 @@ def downloader():
             p = "File_Downloads/"+p
             if "." not in p:
                 p = p+".html"
+            if os.path.exists(p):
+                a = str(input("file name already detected do you wanna continue(Y/N)"))
+                if a.lower()=="y":
+                    pass
+                elif a.lower()=="n":
+                    continue
+                else:
+                    print("invalid option skipping the file download")
+                    continue
             c = str(input("please enter the url:\n"))
             l = time.perf_counter()
             m = trafilatura.fetch_url(c)
@@ -52,8 +61,17 @@ def simplified():
             p = "File_Downloads/"+p
             if "." not in p:
                 p = p+".txt"
+            if os.path.exists(p):
+                a = str(input("file name already detected do you wanna continue(Y/N)"))
+                if a.lower()=="y":
+                    pass
+                elif a.lower()=="n":
+                    continue
+                else:
+                    print("invalid option skipping the file download")
+                    continue
             c = str(input("please enter the url:\n"))
-            l = time.time()
+            l = time.perf_counter()
             m = trafilatura.fetch_url(c)
             if m:
                 m = trafilatura.html2txt(m)
@@ -68,8 +86,8 @@ def simplified():
             else:
                 print("there is nothing inside the given url ;-;")
                 his.write(f"unsuccessful write of {c} \n")
-            b = time.time()
-            print("time composed",b-l ,"s")
+            b = time.perf_counter()
+            print("time elapsed",b-l ,"s")
         his.close()
     except Exception as e:
         print(e)
