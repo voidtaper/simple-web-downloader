@@ -6,7 +6,7 @@ import os
 def downloader():
     n = int(input("please enter how many websites you wanna download\n"))
     his = open("history.txt","a",encoding="utf-8")
-    for i in range(n):
+    for i in range(abs(n)):
         p = str(input("please enter filename (if no extension is given .html will be used as default)\n"))
         if "." not in p:
             p = p+".html"
@@ -35,7 +35,7 @@ def history():
 def simplified():
     n = int(input("please enter how many websites you wanna download\n"))
     his = open("history.txt","a",encoding="utf-8")
-    for i in range(n):
+    for i in range(abs(n)):
         p = str(input("please enter filename (if no extension is given .txt will be used as default)\n"))
         if "." not in p:
             p = p+".txt"
