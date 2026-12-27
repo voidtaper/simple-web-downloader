@@ -1,6 +1,4 @@
-import requests
 import trafilatura
-import random
 import time
 import os
 def downloader():
@@ -33,7 +31,7 @@ def downloader():
                 g.close()
             else:
                 print("there is nothing inside the given url ;-;")
-                his.write(f"unsuccessful write of {c} \n")
+                his.write(f"unsuccessful write of {c}\n")
             b = time.perf_counter()
             print("time elapsed",b-l ,"s")
         his.close()
@@ -49,7 +47,7 @@ def history():
     except Exception as e:
         print(e)
     b = time.perf_counter()
-    print("time elapsed",b-l) 
+    print("time elapsed",b-l)
 def simplified():
     try:
         n = int(input("please enter how many websites you wanna download\n"))
